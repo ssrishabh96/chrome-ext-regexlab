@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to RegexLab</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="onboarding-container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+          <line x1="12" y1="2" x2="12" y2="22" opacity="0.3"></line>
+        </svg>
+      </div>
+      <h1 class="hero-title">RegexLab</h1>
+      <p class="hero-subtitle">Build, test, and debug regular expressions — right in your browser.</p>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Real-Time Testing</h3>
+        <p class="feature-desc">See matches highlighted instantly as you type. Capture groups, match positions, and replace previews — all live.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3 class="feature-title">24+ Built-in Patterns</h3>
+        <p class="feature-desc">Email, URL, IP, date, UUID, credit card, log levels, imports — ready to use and customize. Save your own patterns.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💻</div>
+        <h3 class="feature-title">Code Generator</h3>
+        <p class="feature-desc">Generate regex code for JavaScript, Python, Go, Java, PHP, Ruby, Rust, and C# — with match, replace, validate, groups, and split.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3 class="feature-title">Quick Reference</h3>
+        <p class="feature-desc">Searchable cheatsheet with character classes, quantifiers, anchors, groups, flags, and replacement tokens. Always one click away.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">100% Private</h3>
+        <p class="feature-desc">Everything runs locally in your browser. No data is sent anywhere. No API keys. No accounts. Zero cloud dependencies.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌙</div>
+        <h3 class="feature-title">Dark Mode & Accessibility</h3>
+        <p class="feature-desc">Full dark mode support. Keyboard navigation. ARIA labels. High-contrast matches. Color-blind friendly indicators.</p>
+      </div>
+    </div>
+
+    <!-- Permissions -->
+    <div class="permissions-section">
+      <h2>Permissions Explained</h2>
+      <div class="permission-item">
+        <span class="permission-icon">💾</span>
+        <div>
+          <strong>Storage</strong>
+          <p>Save your patterns, history, and settings locally on your device.</p>
+        </div>
+      </div>
+      <div class="permission-item">
+        <span class="permission-icon">📋</span>
+        <div>
+          <strong>Active Tab</strong>
+          <p>Right-click selected text to test it with RegexLab.</p>
+        </div>
+      </div>
+      <div class="permission-item">
+        <span class="permission-icon">📌</span>
+        <div>
+          <strong>Side Panel</strong>
+          <p>Open RegexLab as a persistent panel alongside your browsing.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts -->
+    <div class="shortcuts-section">
+      <h2>Keyboard Shortcuts</h2>
+      <div class="shortcut-row">
+        <kbd>Ctrl+Shift+R</kbd>
+        <span>Open RegexLab</span>
+      </div>
+      <div class="shortcut-row">
+        <kbd>Alt+Shift+R</kbd>
+        <span>Test selected text</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <button class="cta-btn" id="btn-get-started">
+        Start Building Regex
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+      <p class="cta-note">Click the RegexLab icon in your toolbar or press <kbd>Ctrl+Shift+R</kbd></p>
+    </div>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

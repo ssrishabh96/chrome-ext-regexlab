@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "RegexLab: Regex Builder, Tester & Pattern Library",
+  "version": "1.0.0",
+  "description": "Build, test, and debug regular expressions in real-time. Pattern library, capture group visualizer, code generator for 8 languages, and match highlighter. 100% private, zero cloud.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "alarms"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Open RegexLab"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "open-regexlab": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+R",
+        "mac": "Command+Shift+R"
+      },
+      "description": "Open RegexLab side panel"
+    },
+    "test-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Test selected text with current regex"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://ssrishabh96.github.io/chrome-extensions/privacy/regexlab.html"
+}

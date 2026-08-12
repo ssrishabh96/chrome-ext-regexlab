@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RegexLab</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+          <line x1="12" y1="2" x2="12" y2="22" opacity="0.3"></line>
+        </svg>
+        <span class="logo-text">RegexLab</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="btn-history" title="History" aria-label="Pattern history">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+      </button>
+      <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav" role="tablist" aria-label="RegexLab sections">
+    <button class="tab active" role="tab" data-tab="test" aria-selected="true" aria-controls="panel-test">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+      Test
+    </button>
+    <button class="tab" role="tab" data-tab="library" aria-selected="false" aria-controls="panel-library">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      Library
+    </button>
+    <button class="tab" role="tab" data-tab="codegen" aria-selected="false" aria-controls="panel-codegen">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      Code
+    </button>
+    <button class="tab" role="tab" data-tab="cheatsheet" aria-selected="false" aria-controls="panel-cheatsheet">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      Ref
+    </button>
+  </nav>
+
+  <!-- Test Panel -->
+  <div class="panel active" id="panel-test" role="tabpanel" aria-labelledby="tab-test">
+    <!-- Regex Input -->
+    <section class="section">
+      <div class="section-header">
+        <label class="section-label" for="regex-input">Regular Expression</label>
+        <div class="regex-actions">
+          <button class="mini-btn" id="btn-save-pattern" title="Save pattern" aria-label="Save current pattern">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          </button>
+          <button class="mini-btn" id="btn-clear-all" title="Clear all" aria-label="Clear all fields">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="regex-input-wrap">
+        <span class="regex-delimiter">/</span>
+        <input type="text" id="regex-input" class="regex-input" placeholder="Enter regex pattern..." spellcheck="false" autocomplete="off" aria-label="Regex pattern input">
+        <span class="regex-delimiter">/</span>
+        <input type="text" id="flags-input" class="flags-input" value="g" placeholder="flags" spellcheck="false" autocomplete="off" aria-label="Regex flags" maxlength="8">
+      </div>
+      <div class="regex-error" id="regex-error" role="alert" aria-live="polite"></div>
+
+      <!-- Flags Quick Toggle -->
+      <div class="flags-bar">
+        <button class="flag-btn active" data-flag="g" title="Global: find all matches">g</button>
+        <button class="flag-btn" data-flag="i" title="Case-insensitive">i</button>
+        <button class="flag-btn" data-flag="m" title="Multiline: ^ and $ match line boundaries">m</button>
+        <button class="flag-btn" data-flag="s" title="Dotall: . matches newlines">s</button>
+        <button class="flag-btn" data-flag="u" title="Unicode: enable Unicode features">u</button>
+        <button class="flag-btn" data-flag="d" title="Has indices: include match indices">d</button>
+      </div>
+    </section>
+
+    <!-- Test String -->
+    <section class="section">
+      <div class="section-header">
+        <label class="section-label" for="test-input">Test String</label>
+        <div class="test-actions">
+          <button class="mini-btn" id="btn-paste" title="Paste from clipboard" aria-label="Paste">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>
+          </button>
+          <button class="mini-btn" id="btn-sample" title="Load sample text" aria-label="Load sample">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div id="test-display" class="test-display" role="textbox" aria-label="Test string with highlighted matches"></div>
+      <textarea id="test-input" class="test-input" placeholder="Enter test string here..." spellcheck="false" rows="6" aria-label="Test string input"></textarea>
+    </section>
+
+    <!-- Replace Section -->
+    <section class="section collapsible" id="replace-section">
+      <button class="section-toggle" id="replace-toggle" aria-expanded="false" aria-controls="replace-content">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <span class="section-label">Replace</span>
+      </button>
+      <div class="section-body" id="replace-content" hidden>
+        <input type="text" id="replace-input" class="replace-input" placeholder="Replacement string ($1, $2 for groups)" spellcheck="false" autocomplete="off" aria-label="Replacement string">
+        <div class="replace-actions">
+          <button class="action-btn" id="btn-replace-preview">Preview</button>
+          <button class="action-btn primary" id="btn-replace-copy">Copy Result</button>
+        </div>
+        <pre class="replace-result" id="replace-result" aria-live="polite" aria-label="Replace result"></pre>
+      </div>
+    </section>
+
+    <!-- Match Results -->
+    <section class="section" id="matches-section">
+      <div class="section-header">
+        <span class="section-label">Matches</span>
+        <span class="match-count" id="match-count" aria-live="polite">0 matches</span>
+      </div>
+      <div class="matches-list" id="matches-list" aria-label="List of matches"></div>
+    </section>
+
+    <!-- Capture Groups -->
+    <section class="section" id="groups-section" hidden>
+      <div class="section-header">
+        <span class="section-label">Capture Groups</span>
+      </div>
+      <div class="groups-list" id="groups-list" aria-label="Capture groups"></div>
+    </section>
+  </div>
+
+  <!-- Library Panel -->
+  <div class="panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library" hidden>
+    <div class="library-search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="library-search" class="library-search" placeholder="Search patterns..." aria-label="Search saved patterns">
+    </div>
+    <div class="library-filter">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="validation">Validation</button>
+      <button class="filter-btn" data-category="network">Network</button>
+      <button class="filter-btn" data-category="datetime">DateTime</button>
+      <button class="filter-btn" data-category="web">Web</button>
+      <button class="filter-btn" data-category="data">Data</button>
+      <button class="filter-btn" data-category="code">Code</button>
+      <button class="filter-btn" data-category="identifiers">IDs</button>
+      <button class="filter-btn" data-category="custom">Custom</button>
+    </div>
+    <div class="library-list" id="library-list" aria-label="Pattern library"></div>
+  </div>
+
+  <!-- Code Gen Panel -->
+  <div class="panel" id="panel-codegen" role="tabpanel" aria-labelledby="tab-codegen" hidden>
+    <div class="codegen-language">
+      <label class="section-label">Language</label>
+      <div class="language-grid" id="language-grid" role="radiogroup" aria-label="Programming language">
+        <button class="lang-btn active" data-lang="javascript" role="radio" aria-checked="true">JavaScript</button>
+        <button class="lang-btn" data-lang="python" role="radio" aria-checked="false">Python</button>
+        <button class="lang-btn" data-lang="go" role="radio" aria-checked="false">Go</button>
+        <button class="lang-btn" data-lang="java" role="radio" aria-checked="false">Java</button>
+        <button class="lang-btn" data-lang="php" role="radio" aria-checked="false">PHP</button>
+        <button class="lang-btn" data-lang="ruby" role="radio" aria-checked="false">Ruby</button>
+        <button class="lang-btn" data-lang="rust" role="radio" aria-checked="false">Rust</button>
+        <button class="lang-btn" data-lang="csharp" role="radio" aria-checked="false">C#</button>
+      </div>
+    </div>
+    <div class="codegen-options">
+      <label class="checkbox-label">
+        <input type="checkbox" id="codegen-match" checked> Match / Find All
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="codegen-replace"> Replace
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="codegen-validate"> Validate (Test)
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="codegen-groups"> Extract Groups
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="codegen-split"> Split
+      </label>
+    </div>
+    <div class="codegen-output-wrap">
+      <div class="codegen-header">
+        <span class="section-label">Generated Code</span>
+        <button class="mini-btn" id="btn-copy-code" title="Copy code" aria-label="Copy generated code">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+      </div>
+      <pre class="codegen-output" id="codegen-output"><code id="codegen-code"></code></pre>
+    </div>
+  </div>
+
+  <!-- Cheatsheet Panel -->
+  <div class="panel" id="panel-cheatsheet" role="tabpanel" aria-labelledby="tab-cheatsheet" hidden>
+    <div class="cheatsheet-search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="cheatsheet-search" class="cheatsheet-search" placeholder="Search reference..." aria-label="Search regex reference">
+    </div>
+    <div id="cheatsheet-content" class="cheatsheet-content" aria-label="Regex reference"></div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-overlay" id="history-modal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Pattern History</h3>
+        <button class="icon-btn modal-close" id="close-history" aria-label="Close history">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="history-list" aria-label="Recent patterns"></div>
+      <div class="modal-footer">
+        <button class="action-btn" id="btn-clear-history">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Settings</h3>
+        <button class="icon-btn modal-close" id="close-settings" aria-label="Close settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <label class="setting-label">Theme</label>
+          <select id="setting-theme" class="setting-select">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label class="setting-label">Font Size</label>
+          <select id="setting-font-size" class="setting-select">
+            <option value="12">12px</option>
+            <option value="13">13px</option>
+            <option value="14" selected>14px</option>
+            <option value="15">15px</option>
+            <option value="16">16px</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label class="setting-label">Default Flags</label>
+          <input type="text" id="setting-default-flags" class="setting-input" value="g" maxlength="8">
+        </div>
+        <div class="setting-row">
+          <label class="setting-label">Max History Items</label>
+          <select id="setting-max-history" class="setting-select">
+            <option value="25">25</option>
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="setting-live-mode" checked>
+            Live mode (test as you type)
+          </label>
+        </div>
+        <div class="setting-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="setting-wrap-lines" checked>
+            Wrap long lines
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn primary" id="btn-save-settings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Pattern Modal -->
+  <div class="modal-overlay" id="save-modal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Save Pattern</h3>
+        <button class="icon-btn modal-close" id="close-save" aria-label="Close save dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <label class="setting-label">Name</label>
+          <input type="text" id="save-name" class="setting-input" placeholder="My Pattern">
+        </div>
+        <div class="setting-row">
+          <label class="setting-label">Category</label>
+          <select id="save-category" class="setting-select">
+            <option value="custom">Custom</option>
+            <option value="validation">Validation</option>
+            <option value="network">Network</option>
+            <option value="datetime">DateTime</option>
+            <option value="web">Web</option>
+            <option value="data">Data</option>
+            <option value="code">Code</option>
+            <option value="identifiers">Identifiers</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label class="setting-label">Description</label>
+          <input type="text" id="save-description" class="setting-input" placeholder="What this pattern matches">
+        </div>
+        <div class="setting-row">
+          <label class="setting-label">Pattern</label>
+          <code class="save-pattern-preview" id="save-pattern-preview"></code>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn" id="btn-cancel-save">Cancel</button>
+        <button class="action-btn primary" id="btn-confirm-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="engagement-tracker.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
